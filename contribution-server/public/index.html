@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>贡献度管理后台</title>
+</head>
+<body>
+  <h2>贡献度管理后台</h2>
+  <form id="form">
+    地市名：<input id="name" required>
+    贡献度：<input id="value" type="number" required>
+    <button type="submit">提交</button>
+  </form>
+  <h3>当前数据</h3>
+  <pre id="data"></pre>
+  <script>
+    async function loadData() {
+      const res = await fetch('/api/contribution');
+      const json = await res.json();
+      document.getElementById('data').textContent = JSON.stringify(json.data, null, 2);
+    }
+    document.getElementById('form').onsubmit = async e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const value = Number(document.getElementById('value').value);
+      await fetch('/api/contribution', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, value })
+      });
+      loadData();
+    };
+    loadData();
+  </script>
+</body>
+</html> 
